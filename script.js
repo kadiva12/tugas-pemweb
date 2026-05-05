@@ -1,8 +1,10 @@
 // HOME PAGE
 const form = document.querySelector('.form-box');
 const nameInput = document.getElementById('name');
+const emailInput = document.getElementById('email');
+const phoneInput = document.getElementById('phone');
 
-if (form && nameInput) {
+if (form && nameInput && emailInput && phoneInput) {
     const message = document.createElement('p');
     message.style.marginTop = '15px';
     message.style.fontWeight = 'bold';
@@ -12,36 +14,31 @@ if (form && nameInput) {
         event.preventDefault();
 
         const studentName = nameInput.value.trim();
+        const email =emailInput.value.trim();
+        const phone =phoneInput.value.trim();
 
         if (studentName === '') {
-            message.textContent = 'Please enter your name first!';
-            message.style.color = 'red';
+            message.textContent = 'Please fill out this field.';
+            return;
+        }
+
+        if (!email.includes('@') || !email.includes('.')) {
+            message.textContent = 'Please fill out this field.';
+            return;
+        }
+
+        if (phone.length < 10 || isNaN(phone)) {
+            message.textContent = 'Please fill out this field.';
             return;
         }
 
         localStorage.setItem('studentName', studentName);
+        localStorage.setItem('email', email);
+        localStorage.setItem('phone', phone);
 
-        message.textContent = 'Hello, ' + studentName + '! Your name has been saved.';
+        message.textContent = 'Hello, ' + studentName + '! Welcome to this page.';
         message.style.color = 'green';
     });
 }
 
-// PROFILE PAGE
-const savedName = localStorage.getItem('studentName');
-const contentSection = document.querySelector('.content');
-const table = document.querySelector('.profile-table');
 
-if (contentSection && table) {
-    const display = document.createElement('p');
-    display.style.fontWeight = 'bold';
-    display.style.color = '#d63384';
-    display.style.marginBottom = '15px';
-
-    if (savedName) {
-        display.textContent = 'Student Name: ' + savedName;
-    } else {
-        display.textContent = 'No student name has been saved yet.';
-    }
-
-    contentSection.insertBefore(display, table);
-}
